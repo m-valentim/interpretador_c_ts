@@ -1,0 +1,15 @@
+// Objetivo: Testar #include, #define e Structs externos
+
+#define PI 3.1415
+#define MAX_LOOP 3
+
+// Teste: Definição de Struct (Requisito: Suporte à structs)
+struct Ponto {
+    int x;
+    int y;
+};
+
+// Teste: Função auxiliar (Requisito: Declaração de função com retorno)
+int calcular_area(int base, int altura) {
+    return base * altura;
+}

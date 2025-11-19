@@ -1,0 +1,106 @@
+// Objetivo: Testar todos os requisitos em uma única execução
+
+// 1. Teste de Pré-processador (#include)
+#include "utils.lang"
+
+// 2. Teste de Pré-processador (#define local)
+#define FATOR_MULT 2
+
+// 3. Teste de Union (Requisito: Suporte à unions e memória compartilhada)
+union Conversor {
+    int i;
+    float f;
+};
+
+// 4. Teste de Recursão (Requisito: Suporte à recursão)
+int fatorial(int n) {
+    if (n <= 1) {
+        return 1;
+    }
+    return n * fatorial(n - 1);
+}
+
+void main() {
+    // 5. Teste de Saída Simples (Requisito: puts)
+    puts("=== INICIANDO TESTE COMPLETO ===");
+
+    // 6. Teste de Entrada de Dados (Requisito: scanf)
+    // O interpretador vai pausar aqui esperando você digitar!
+    printf("Digite um numero inteiro para o teste:");
+    int entrada;
+    scanf("%d", entrada); 
+    printf("Voce digitou: %d", entrada);
+
+    // 7. Teste de Estruturas de Controle (Requisito: if/else)
+    if (entrada > 0) {
+        puts("Numero positivo detectado.");
+    } else {
+        puts("Numero zero ou negativo.");
+    }
+
+    // 8. Teste de Switch (Requisito: switch)
+    printf("--- Teste de Switch ---");
+    switch (entrada) {
+        case 1:
+            puts("Caso 1: Valor minimo");
+        case 5:
+            puts("Caso 5: Valor padrao de teste");
+        default:
+            puts("Caso Default: Outro valor");
+    }
+
+    // 9. Teste de Laços (Requisito: for, while, do...while)
+    printf("--- Teste de Lacos ---");
+    
+    int i = 0;
+    printf("While (usando #define MAX_LOOP):");
+    while (i < MAX_LOOP) {
+        printf("Iteracao:", i);
+        i = i + 1;
+    }
+
+    printf("Do...While:");
+    int j = 0;
+    do {
+        printf("Executando pelo menos uma vez. J =", j);
+        j = j + 1;
+    } while (j < 0); // Condição falsa logo de cara
+
+    // 10. Teste de Arrays (Requisito: Arrays)
+    printf("--- Teste de Arrays ---");
+    int vetor[3];
+    vetor[0] = 10;
+    vetor[1] = 20;
+    vetor[2] = vetor[0] + vetor[1]; // Operação matemática
+    printf("Vetor[2] (10+20):", vetor[2]);
+
+    // 11. Teste de Structs (Requisito: Structs e acesso a membros)
+    printf("--- Teste de Structs (do #include) ---");
+    struct Ponto p;
+    p.x = entrada;
+    p.y = entrada * FATOR_MULT; // Usa #define local
+    
+    int area = calcular_area(p.x, p.y); // Chama função do #include
+    printf("Area do retangulo (base x altura):", area);
+
+    // 12. Teste de Unions (Requisito: Verificação de memória compartilhada)
+    printf("--- Teste de Union ---");
+    union Conversor c;
+    c.i = 1065353216; // Representação inteira de 1.0 em float IEEE 754
+    printf("Escrevi int:", c.i);
+    
+    // Ao ler como float, devemos ver o valor interpretado da mesma memória
+    // Nota: No nosso interpretador simplificado (StructInstance),
+    // a simulação de "compartilhamento" pode ser sobrescrita dependendo da implementação.
+    // Se implementamos como um mapa compartilhado, o último valor escrito prevalece.
+    c.f = 3.14; 
+    printf("Sobrescrevi com float:", c.f);
+    printf("Lendo como int agora (deve ser o float 'convertido' ou bruto):", c.i);
+
+    // 13. Teste Final de Recursão
+    printf("--- Teste de Recursao ---");
+    int fat = fatorial(5);
+    printf("Fatorial de 5:", fat);
+
+    puts("=== TESTE CONCLUIDO COM SUCESSO ===");
+}

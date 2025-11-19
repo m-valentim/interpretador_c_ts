@@ -1,0 +1,58 @@
+// Objetivo: Testar a detecção de erros semânticos e de execução
+
+struct Point {
+    int x;
+    int y;
+};
+
+void funcaoVoid() {
+    return 10; // ERRO 1: Return com valor em função void
+}
+
+int funcaoInt() {
+    return 5.5; // ERRO 2: Return de float em função int
+}
+
+void main() {
+    printf("--- Inicio dos Testes de Erro ---");
+
+    // --- Erros de Variáveis ---
+    int x = 10;
+    int x = 20; // ERRO 3: Redeclaração de variável no mesmo escopo
+    
+    y = 50; // ERRO 4: Uso de variável não declarada
+    
+    int z = "texto"; // ERRO 5: Incompatibilidade de tipo (int = string)
+    
+    // --- Erros de Operações ---
+    int soma = 10 + "ola"; // ERRO 6: Operação matemática com string
+
+    // --- Erros de Structs ---
+    struct Point p;
+    p.z = 10; // ERRO 7: Membro 'z' não existe em struct Point
+    
+    int a = 10;
+    a.x = 5; // ERRO 8: Tentativa de acessar membro em tipo primitivo
+
+    struct NaoExiste n; // ERRO 9: Tipo desconhecido
+
+    // --- Erros de Funções ---
+    naoExiste(); // ERRO 10: Chamada de função não declarada
+    
+    x(); // ERRO 11: Tentativa de chamar variável como função
+
+    // --- Erros de Arrays ---
+    int arr[3];
+    arr["indice"] = 10; // ERRO 12: Índice de array não é int
+    
+    int valor = x[0]; // ERRO 13: Tentativa de indexar variável não-array
+
+    // --- Erros de Controle de Fluxo ---
+    if (10 + 5) { // ERRO 14: Condição do if não é booleana (é int)
+        printf("Isso nao deve rodar");
+    }
+
+    // Teste das funções com erro de retorno definidas acima
+    funcaoVoid();
+    funcaoInt();
+}

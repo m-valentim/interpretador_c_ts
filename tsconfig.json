@@ -1,0 +1,21 @@
+{
+  "compilerOptions": {
+    /* Define como o JS será gerado */
+    "target": "ES2020",
+
+    /* Módulos: Configuração do projeto */
+    "module": "CommonJS",
+    "moduleResolution": "Node",
+    "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true, 
+
+    /* Pastas */
+    "rootDir": "./src",
+    "outDir": "./dist",
+
+    /* Padrão */
+    "forceConsistentCasingInFileNames": true,
+    "strict": true,
+    "skipLibCheck": true
+  }
+}
