@@ -1,6 +1,6 @@
 # Interpretador de Linguagem C-Like com TypeScript e ANTLR
 
-Este projeto consiste em um **Compilador/Interpretador** completo para um subconjunto da linguagem C, desenvolvido em **TypeScript** utilizando a ferramenta **ANTLR4** para análise léxica e sintática.
+Este projeto consiste em um **Interpretador** completo para um subconjunto da linguagem C, desenvolvido em **TypeScript** utilizando a ferramenta **ANTLR4** para análise léxica e sintática.
 
 O sistema realiza todas as etapas de um compilador moderno: **Pré-processamento**, **Análise Sintática**, **Análise Semântica** e **Interpretação (Execução)**.
 
@@ -20,7 +20,7 @@ O sistema realiza todas as etapas de um compilador moderno: **Pré-processamento
 
 ## Funcionalidades Implementadas
 
-O interpretador atende a **100% dos requisitos** propostos para a avaliação, incluindo:
+O interpretador atende aos requisitos propostos para a avaliação, incluindo:
 
 ### Tipos de Dados e Estruturas
 * **Tipos Primitivos:** `int`, `float`, `char`, `string`, `void`.

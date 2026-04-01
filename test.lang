@@ -86,16 +86,12 @@ void main() {
     // 12. Teste de Unions (Requisito: Verificação de memória compartilhada)
     printf("--- Teste de Union ---");
     union Conversor c;
-    c.i = 1065353216; // Representação inteira de 1.0 em float IEEE 754
+    c.i = 10;
     printf("Escrevi int:", c.i);
     
-    // Ao ler como float, devemos ver o valor interpretado da mesma memória
-    // Nota: No nosso interpretador simplificado (StructInstance),
-    // a simulação de "compartilhamento" pode ser sobrescrita dependendo da implementação.
-    // Se implementamos como um mapa compartilhado, o último valor escrito prevalece.
     c.f = 3.14; 
     printf("Sobrescrevi com float:", c.f);
-    printf("Lendo como int agora (deve ser o float 'convertido' ou bruto):", c.i);
+    printf("Lendo como int agora (deve ser o float 'convertido'):", c.i);
 
     // 13. Teste Final de Recursão
     printf("--- Teste de Recursao ---");

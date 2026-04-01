@@ -6,7 +6,7 @@ import * as path from "path";
 import { TrabalhoCompiladoresLexer } from "./parser/TrabalhoCompiladoresLexer";
 import { TrabalhoCompiladoresParser } from "./parser/TrabalhoCompiladoresParser";
 
-// Nossos dois "Visitors"
+// Nossos dois visitors
 import { SemanticAnalyzer } from "./SemanticAnalyzer";
 import { Interpreter } from "./Interpreter";
 
